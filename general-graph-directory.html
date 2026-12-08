@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Graph Directory - Operating Systems Presentation</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Calibri:ital,wght@0,400;0,700;1,400&family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Calibri, 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #1e293b;
+            color: #334155;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* Top Navigation Bar */
+        .pres-nav-bar {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 10px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 20;
+            border-bottom: 1px solid #334155;
+        }
+
+        .pres-brand {
+            font-size: 1.05rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #f8fafc;
+        }
+
+        .pres-brand i {
+            color: #38bdf8;
+        }
+
+        .slide-counter-badge {
+            font-size: 0.88rem;
+            background: #1e293b;
+            color: #94a3b8;
+            padding: 4px 14px;
+            border-radius: 20px;
+            border: 1px solid #334155;
+            font-weight: 600;
+        }
+
+        .pres-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+        }
+
+        .btn-download-pptx {
+            background: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(37,99,235,0.4);
+        }
+
+        .btn-download-pptx:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: #334155;
+            color: #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+            color: #ffffff;
+        }
+
+        /* Presentation Viewport */
+        .pres-viewport {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* 16:9 Slide Canvas */
+        .slide-frame {
+            width: 100%;
+            max-width: 1120px;
+            aspect-ratio: 16 / 9;
+            background: #ffffff;
+            border-radius: 6px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+            display: none;
+            flex-direction: column;
+            padding: 34px 44px 26px 44px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .slide-frame.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.99); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Title Slide Layout */
+        .cover-top-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: #1e3a8a;
+        }
+
+        .cover-bottom-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: #2563eb;
+        }
+
+        .cover-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .cover-pill {
+            display: inline-block;
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 6px 18px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            border: 1px solid #bfdbfe;
+            text-transform: uppercase;
+        }
+
+        .cover-title {
+            font-size: 3rem;
+            color: #0f172a;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+
+        .cover-subtitle {
+            font-size: 1.3rem;
+            color: #475569;
+            max-width: 820px;
+            margin-bottom: 24px;
+        }
+
+        .cover-divider {
+            width: 140px;
+            height: 4px;
+            background: #2563eb;
+            border-radius: 2px;
+            margin-bottom: 24px;
+        }
+
+        .cover-card {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 20px 30px;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px 28px;
+            text-align: left;
+        }
+
+        .cover-card-item {
+            font-size: 0.95rem;
+            color: #334155;
+            line-height: 1.45;
+        }
+
+        .cover-card-item strong {
+            color: #1e3a8a;
+        }
+
+        /* Content Slides Header */
+        .slide-header {
+            margin-bottom: 16px;
+        }
+
+        .slide-title {
+            font-size: 1.85rem;
+            color: #1e3a8a;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .slide-divider {
+            height: 3px;
+            background: #2563eb;
+            width: 100%;
+            border-radius: 2px;
+        }
+
+        /* Two-Column Slide Body */
+        .slide-body-grid {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1.25fr 0.95fr;
+            gap: 28px;
+            align-items: stretch;
+            min-height: 0;
+        }
+
+        /* Left Column: Bullet List */
+        .content-points-list {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            list-style: none;
+            padding: 4px 0;
+        }
+
+        .content-point-item {
+            position: relative;
+            padding-left: 20px;
+            font-size: 0.98rem;
+            line-height: 1.5;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .content-point-item::before {
+            content: "•";
+            position: absolute;
+            left: 2px;
+            color: #2563eb;
+            font-size: 1.4rem;
+            top: -2px;
+        }
+
+        .content-point-item strong {
+            color: #1e3a8a;
+            font-weight: 700;
+        }
+
+        /* Right Column: Photo / Diagram Placeholder */
+        .photo-placeholder-card {
+            background: #f8fafc;
+            border: 2px dashed #94a3b8;
+            border-radius: 10px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: all 0.2s;
+            overflow: hidden;
+        }
+
+        .photo-placeholder-card:hover {
+            border-color: #2563eb;
+            background: #f1f5f9;
+        }
+
+        .photo-card-top {
+            text-align: center;
+        }
+
+        .photo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            background: #e2e8f0;
+            padding: 4px 12px;
+            border-radius: 12px;
+            margin-bottom: 4px;
+        }
+
+        .photo-subtitle {
+            font-size: 0.78rem;
+            color: #2563eb;
+            font-weight: 600;
+        }
+
+        .photo-preview-container {
+            flex: 1;
+            margin: 10px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 12px;
+            text-align: left;
+            position: relative;
+            min-height: 130px;
+        }
+
+        .photo-preview-image {
+            max-width: 100%;
+            max-height: 180px;
+            object-fit: contain;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .photo-preview-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .photo-rec-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #0f172a;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .photo-rec-desc {
+            font-size: 0.85rem;
+            color: #334155;
+            line-height: 1.4;
+        }
+
+        .photo-card-bottom {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 6px;
+            padding: 8px 10px;
+            font-size: 0.78rem;
+            color: #065f46;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .photo-card-bottom strong {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: #047857;
+        }
+
+        .photo-interactive-bar {
+            display: flex;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .photo-upload-btn {
+            background: #059669;
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: background 0.2s;
+        }
+
+        .photo-upload-btn:hover {
+            background: #047857;
+        }
+
+        .photo-reset-btn {
+            background: #e2e8f0;
+            color: #475569;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+            display: none;
+        }
+
+        /* Slide Footer */
+        .slide-footer {
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        /* Bottom Controls Bar */
+        .pres-bottom-bar {
+            background: #0f172a;
+            padding: 10px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #334155;
+            z-index: 20;
+        }
+
+        .slide-pills {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .slide-pill {
+            background: #1e293b;
+            color: #94a3b8;
+            border: 1px solid #334155;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .slide-pill:hover {
+            background: #334155;
+            color: #ffffff;
+        }
+
+        .slide-pill.active {
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+        }
+
+        .nav-arrows {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-nav {
+            background: #1e293b;
+            color: #ffffff;
+            border: 1px solid #334155;
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-nav:hover:not(:disabled) {
+            background: #2563eb;
+            border-color: #2563eb;
+        }
+
+        .btn-nav:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        /* Print Media Styles */
+        @media print {
+            body {
+                background: #ffffff;
+                height: auto;
+                overflow: visible;
+            }
+            .pres-nav-bar, .pres-bottom-bar {
+                display: none;
+            }
+            .pres-viewport {
+                padding: 0;
+                display: block;
+            }
+            .slide-frame {
+                display: flex !important;
+                page-break-after: always;
+                box-shadow: none;
+                margin-bottom: 20px;
+                border: 1px solid #e2e8f0;
+                max-width: 100%;
+                aspect-ratio: 16 / 9;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation Header -->
+    <header class="pres-nav-bar">
+        <div class="pres-brand">
+            <i class="fa-solid fa-folder-tree"></i>
+            <span>Operating Systems | General Graph Directory</span>
+        </div>
+        <div class="slide-counter-badge">
+            Slide <span id="currentSlideNum">1</span> of <span id="totalSlidesNum">8</span>
+        </div>
+        <div class="pres-controls">
+            <span style="font-size: 0.78rem; color: #94a3b8; margin-right: 6px;">Keys: ◄ ► or Space</span>
+            <a href="./General_Graph_Directory.pptx" download="General_Graph_Directory.pptx" class="btn-action btn-download-pptx" title="Download editable PPTX presentation">
+                <i class="fa-solid fa-file-powerpoint"></i>
+                <span>Download .PPTX</span>
+            </a>
+            <a href="./General_Graph_Directory.ppt" download="General_Graph_Directory.ppt" class="btn-action btn-secondary" title="Download PPT file">
+                <i class="fa-solid fa-download"></i>
+                <span>.PPT</span>
+            </a>
+            <button class="btn-action btn-secondary" id="printBtn" title="Print presentation or save as PDF">
+                <i class="fa-solid fa-print"></i>
+                <span>Print / PDF</span>
+            </button>
+            <button class="btn-action btn-secondary" id="fullscreenBtn" title="Toggle full screen presentation">
+                <i class="fa-solid fa-expand"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Viewport containing 8 Slides -->
+    <main class="pres-viewport">
+
+        <!-- SLIDE 1: Title Slide -->
+        <section class="slide-frame active" data-slide="1">
+            <div class="cover-top-bar"></div>
+            <div class="cover-content">
+                <div class="cover-pill">Operating Systems &amp; File Systems</div>
+                <h1 class="cover-title">General Graph Directory</h1>
+                <p class="cover-subtitle">Concepts, Cycles, Traversal Challenges, and Algorithmic Solutions in Modern Operating Systems</p>
+                <div class="cover-divider"></div>
+                
+                <div class="cover-card">
+                    <div class="cover-card-item">
+                        <strong>• Core Architecture:</strong> Directory structure allowing arbitrary links, multi-parent nodes, and cycles (loops).
+                    </div>
+                    <div class="cover-card-item">
+                        <strong>• Key Topics Covered:</strong> Directory Evolution, Infinite Search Loops, Garbage Collection, and Linux/Windows Symlinks.
+                    </div>
+                    <div class="cover-card-item">
+                        <strong>• Photo &amp; Diagram Ready:</strong> Every content slide includes a dedicated frame to paste photos and diagrams.
+                    </div>
+                    <div class="cover-card-item">
+                        <strong>• Presentation Standard:</strong> Clear, everyday English designed for college, academic, and technical presentations.
+                    </div>
+                </div>
+            </div>
+            <div class="cover-bottom-bar"></div>
+        </section>
+
+        <!-- SLIDE 2: What is a General Graph Directory? -->
+        <section class="slide-frame" data-slide="2">
+            <div class="slide-header">
+                <h2 class="slide-title"><i class="fa-solid fa-circle-info" style="color:#2563eb; font-size:1.4rem;"></i> 1. Introduction: What is a General Graph Directory?</h2>
+                <div class="slide-divider"></div>
+            </div>
+            <div class="slide-body-grid">
+                <ul class="content-points-list">
+                    <li class="content-point-item">
+                        <strong>What is a Directory?:</strong> In an operating system, a directory is a special file system catalog that maps human-readable file names to physical disk storage blocks and file metadata.
+                    </li>
+                    <li class="content-point-item">
+                        <strong>Beyond Tree Directories:</strong> In a standard tree directory, every folder has only one parent. General Graph directories remove this restriction, enabling many-to-many connections across the entire system.
+                    </li>
+                    <li class="content-point-item">
+                        <strong>Allowing Cycles (Loops):</strong> The signature feature of a General Graph directory is permitting cycles. A directory can link to an ancestor directory, creating a continuous loop where navigation circles back.
+                    </li>
+                    <li class="content-point-item">
+                        <strong>Real-World Analogy:</strong> It functions like pages on the World Wide Web: Page A links to Page B, and Page B can link back to Page A. It provides complete freedom of cross-referencing.
+                    </li>
+                </ul>
+                <div class="photo-placeholder-card">
+                    <div class="photo-card-top">
+                        <div class="photo-badge"><i class="fa-solid fa-camera"></i> PHOTO / DIAGRAM</div>
+                        <div class="photo-subtitle">[ Visual Placeholder Area ]</div>
+                    </div>
+                    <div class="photo-preview-container" id="previewContainer2">
+                        <img class="photo-preview-image" id="previewImg2" alt="Slide 2 Diagram Preview">
+                        <div class="photo-preview-info" id="previewInfo2">
+                            <span class="photo-rec-label">Recommended Diagram:</span>
+                            <p class="photo-rec-desc">Tree Directory vs General Graph Directory comparison diagram showing hierarchical tree branches vs cross-linked loops.</p>
+                        </div>
+                    </div>
+                    <div class="photo-card-bottom">
+                        <strong><i class="fa-solid fa-lightbulb"></i> How to add in PowerPoint:</strong>
+                        <span>Select 'Insert' &gt; 'Pictures', or paste your image into this box.</span>
+                        <div class="photo-interactive-bar">
+                            <label class="photo-upload-btn">
+                                <i class="fa-solid fa-upload"></i> Preview Photo
+                                <input type="file" accept="image/*" style="display:none;" onchange="previewImage(event, 2)">
+                            </label>
+                            <button class="photo-reset-btn" id="resetBtn2" onclick="resetImage(2)">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Operating Systems &amp; File Systems | General Graph Directory</span>
+                <span>Slide 2 of 8</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: Formation of Cycles -->
+        <section class="slide-frame" data-slide="3">
+            <div class="slide-header">
+                <h2 class="slide-title"><i class="fa-solid fa-arrows-spin" style="color:#2563eb; font-size:1.4rem;"></i> 2. How Cycles Are Formed in File Systems</h2>
+                <div class="slide-divider"></div>
+            </div>
+            <div class="slide-body-grid">
+                <ul class="content-points-list">
+                    <li class="content-point-item">
+                        <strong>Nodes &amp; Directed Edges:</strong> Directories and files represent graph nodes; paths, directory entries, shortcuts, and symbolic links act as directed edges connecting them.
+                    </li>
+                    <li class="content-point-item">
+                        <strong>Multiple Parents &amp; Aliases:</strong> A single subfolder or file can have multiple parent directories pointing to it, allowing users to reach the same file from completely different locations.
+                    </li>
+                    <li class="content-point-item">
+                        <strong>Step-by-Step Cycle Formation:</strong> 1) Folder /Root/A contains Subfolder /Root/A/B. 2) Subfolder B creates a link pointing to Subfolder C. 3) Subfolder C adds a link pointing back up to A. Result: A &rarr; B &rarr; C &rarr; A cycle.
+                    </li>
+                    <li class="content-point-item">
+                        <strong>Direct Self-Loops:</strong> A directory can even point directly to itself. For example, in Unix/Windows, the '.' directory entry is a direct self-referencing cycle representing the current folder.
+                    </li>
+                </ul>
+                <div class="photo-placeholder-card">
+                    <div class="photo-card-top">
+                        <div class="photo-badge"><i class="fa-solid fa-camera"></i> PHOTO / DIAGRAM</div>
+                        <div class="photo-subtitle">[ Visual Placeholder Area ]</div>
+                    </div>
+                    <div class="photo-preview-container" id="previewContainer3">
+                        <img class="photo-preview-image" id="previewImg3" alt="Slide 3 Diagram Preview">
+                        <div class="photo-preview-info" id="previewInfo3">
+                            <span class="photo-rec-label">Recommended Diagram:</span>
+                            <p class="photo-rec-desc">Visual flowchart showing three folders (A, B, C) with directed arrows forming a closed circular loop (Cycle).</p>
+                        </div>
+                    </div>
+                    <div class="photo-card-bottom">
+                        <strong><i class="fa-solid fa-lightbulb"></i> How to add in PowerPoint:</strong>
+                        <span>Select 'Insert' &gt; 'Pictures', or paste your image into this box.</span>
+                        <div class="photo-interactive-bar">
+                            <label class="photo-upload-btn">
+                                <i class="fa-solid fa-upload"></i> Preview Photo
+                                <input type="file" accept="image/*" style="display:none;" onchange="previewImage(event, 3)">
+                            </label>
+                            <button class="photo-reset-btn" id="resetBtn3" onclick="resetImage(3)">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Operating Systems &amp; File Systems | General Graph Directory</span>
+                <span>Slide 3 of 8</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: Advantages & Benefits -->
+        <section class="slide-frame" data-slide="4">
+            <div class="slide-header">
+                <h2 class="slide-title"><i class="fa-solid fa-thumbs-up" style="color:#2563eb; font-size:1.4rem;"></i> 3. Key Advantages &amp; Practical Benefits</h2>
+                <div class="slide-divider"></div>
+            </div>
+            <div class="slide-body-grid">
+                <ul class="content-points-list">
+                    <li class="content-point-item">
+                        <strong>Complete Linking Flexibility:</strong> Users and software applications can cross-reference files and directories anywhere in the system without rigid hierarchical constraints.
+                    </li>
+                    <li class="content-point-item">
+                        <strong>Zero Data Duplication:</strong> Multiple independent projects can share a single copy of a large software library or dataset, saving substantial disk storage space.
+                    </li>
+                    <li class="content-point-item">
+                        <strong>Top-Level Quick Shortcuts:</strong> Deeply nested subfolders can be linked straight to the user's desktop or home folder, enabling instant one-click access without moving files.
+                    </li>
+                    <li class="content-point-item">
+                        <strong>Natural Information Modeling:</strong> Real-world data and workflows are web-like networks rather than strict trees; general graph directories naturally reflect this interconnected structure.
+                    </li>
+                </ul>
+                <div class="photo-placeholder-card">
+                    <div class="photo-card-top">
+                        <div class="photo-badge"><i class="fa-solid fa-camera"></i> PHOTO / DIAGRAM</div>
+                        <div class="photo-subtitle">[ Visual Placeholder Area ]</div>
+                    </div>
+                    <div class="photo-preview-container" id="previewContainer4">
+                        <img class="photo-preview-image" id="previewImg4" alt="Slide 4 Diagram Preview">
+                        <div class="photo-preview-info" id="previewInfo4">
+                            <span class="photo-rec-label">Recommended Diagram:</span>
+                            <p class="photo-rec-desc">Illustration showing multiple users or programs pointing to the same shared library directory through separate paths.</p>
+                        </div>
+                    </div>
+                    <div class="photo-card-bottom">
+                        <strong><i class="fa-solid fa-lightbulb"></i> How to add in PowerPoint:</strong>
+                        <span>Select 'Insert' &gt; 'Pictures', or paste your image into this box.</span>
+                        <div class="photo-interactive-bar">
+                            <label class="photo-upload-btn">
+                                <i class="fa-solid fa-upload"></i> Preview Photo
+                                <input type="file" accept="image/*" style="display:none;" onchange="previewImage(event, 4)">
+                            </label>
+                            <button class="photo-reset-btn" id="resetBtn4" onclick="resetImage(4)">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Operating Systems &amp; File Systems | General Graph Directory</span>
+                <span>Slide 4 of 8</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: Major Challenges & The Danger of Cycles -->
+        <section class="slide-frame" data-slide="5">
+            <div class="slide-header">
+                <h2 class="slide-title"><i class="fa-solid fa-triangle-exclamation" style="color:#e11d48; font-size:1.4rem;"></i> 4. Major Challenges &amp; The Danger of Cycles</h2>
+                <div class="slide-divider"></div>
+            </div>
+            <div class="slide-body-grid">
+                <ul class="content-points-list">
+                    <li class="content-point-item">
+                        <strong>Infinite Traversal Loops:</strong> Recursive commands (such as 'find', 'dir /s', or 'ls -R') follow links endlessly, getting trapped in an infinite loop that freezes or crashes the tool.
+                    </li>
+                    <li class="content-point-item">
+                        <strong>Backup &amp; Copy Disasters:</strong> Backup and archiving software traversing directories can continuously duplicate the cyclical folder into itself until disk space is completely exhausted.
+                    </li>
+                    <li class="content-point-item">
+                        <strong>Orphaned Cycles (Memory Leaks):</strong> When reference counting is used, if two deleted folders point to each other, their link counts remain &gt; 0, so disk space is never freed!
+                    </li>
+                    <li class="content-point-item">
+                        <strong>Dangling Pointers:</strong> Deleting a target folder leaves behind broken links pointing to deallocated disk sectors, leading to read errors or data corruption.
+                    </li>
+                </ul>
+                <div class="photo-placeholder-card">
+                    <div class="photo-card-top">
+                        <div class="photo-badge"><i class="fa-solid fa-camera"></i> PHOTO / DIAGRAM</div>
+                        <div class="photo-subtitle">[ Visual Placeholder Area ]</div>
+                    </div>
+                    <div class="photo-preview-container" id="previewContainer5">
+                        <img class="photo-preview-image" id="previewImg5" alt="Slide 5 Diagram Preview">
+                        <div class="photo-preview-info" id="previewInfo5">
+                            <span class="photo-rec-label">Recommended Diagram:</span>
+                            <p class="photo-rec-desc">Graphic illustrating a recursive search crawler trapped in a loop and an isolated circular island disconnected from Root.</p>
+                        </div>
+                    </div>
+                    <div class="photo-card-bottom">
+                        <strong><i class="fa-solid fa-lightbulb"></i> How to add in PowerPoint:</strong>
+                        <span>Select 'Insert' &gt; 'Pictures', or paste your image into this box.</span>
+                        <div class="photo-interactive-bar">
+                            <label class="photo-upload-btn">
+                                <i class="fa-solid fa-upload"></i> Preview Photo
+                                <input type="file" accept="image/*" style="display:none;" onchange="previewImage(event, 5)">
+                            </label>
+                            <button class="photo-reset-btn" id="resetBtn5" onclick="resetImage(5)">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Operating Systems &amp; File Systems | General Graph Directory</span>
+                <span>Slide 5 of 8</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: Solutions & Management Algorithms -->
+        <section class="slide-frame" data-slide="6">
+            <div class="slide-header">
+                <h2 class="slide-title"><i class="fa-solid fa-shield-halved" style="color:#059669; font-size:1.4rem;"></i> 5. Solutions &amp; Management Algorithms</h2>
+                <div class="slide-divider"></div>
+            </div>
+            <div class="slide-body-grid">
+                <ul class="content-points-list">
+                    <li class="content-point-item">
+                        <strong>Cycle Detection (DFS &amp; Floyd's):</strong> Traversal tools maintain a hash set of visited directory IDs (using Depth-First Search) or employ Floyd's Tortoise-and-Hare algorithm to identify loops.
+                    </li>
+                    <li class="content-point-item">
+                        <strong>Hop Count / Link Limits:</strong> The OS enforces a maximum depth when resolving symbolic links (e.g., Linux stops after 40 link traversals and returns the 'ELOOP' error).
+                    </li>
+                    <li class="content-point-item">
+                        <strong>Garbage Collection (Mark &amp; Sweep):</strong> Mark Phase: Traverses from the Root directory and marks all accessible files. Sweep Phase: Erases any un-marked files, reclaiming orphaned cycles.
+                    </li>
+                    <li class="content-point-item">
+                        <strong>Structural Link Restrictions:</strong> Modern operating systems forbid hard links to directories, restricting directory links exclusively to symbolic (soft) links.
+                    </li>
+                </ul>
+                <div class="photo-placeholder-card">
+                    <div class="photo-card-top">
+                        <div class="photo-badge"><i class="fa-solid fa-camera"></i> PHOTO / DIAGRAM</div>
+                        <div class="photo-subtitle">[ Visual Placeholder Area ]</div>
+                    </div>
+                    <div class="photo-preview-container" id="previewContainer6">
+                        <img class="photo-preview-image" id="previewImg6" alt="Slide 6 Diagram Preview">
+                        <div class="photo-preview-info" id="previewInfo6">
+                            <span class="photo-rec-label">Recommended Diagram:</span>
+                            <p class="photo-rec-desc">Flowchart showing Mark-and-Sweep Garbage Collection: Root discovery, marking reachable files, and sweeping isolated cycle garbage.</p>
+                        </div>
+                    </div>
+                    <div class="photo-card-bottom">
+                        <strong><i class="fa-solid fa-lightbulb"></i> How to add in PowerPoint:</strong>
+                        <span>Select 'Insert' &gt; 'Pictures', or paste your image into this box.</span>
+                        <div class="photo-interactive-bar">
+                            <label class="photo-upload-btn">
+                                <i class="fa-solid fa-upload"></i> Preview Photo
+                                <input type="file" accept="image/*" style="display:none;" onchange="previewImage(event, 6)">
+                            </label>
+                            <button class="photo-reset-btn" id="resetBtn6" onclick="resetImage(6)">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Operating Systems &amp; File Systems | General Graph Directory</span>
+                <span>Slide 6 of 8</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: Comparison of OS Directory Structures -->
+        <section class="slide-frame" data-slide="7">
+            <div class="slide-header">
+                <h2 class="slide-title"><i class="fa-solid fa-table-list" style="color:#2563eb; font-size:1.4rem;"></i> 6. Comparison of OS Directory Structures</h2>
+                <div class="slide-divider"></div>
+            </div>
+            <div class="slide-body-grid">
+                <ul class="content-points-list">
+                    <li class="content-point-item">
+                        <strong>Single-Level Directory:</strong> Only 1 directory for all files. No sharing, no subdirectories, high name collision rate. Used only in early legacy systems.
+                    </li>
+                    <li class="content-point-item">
+                        <strong>Two-Level Directory:</strong> 1 Master directory + 1 directory per user. Solves user name conflicts, but isolates users with zero file sharing.
+                    </li>
+                    <li class="content-point-item">
+                        <strong>Tree-Structured Directory:</strong> Hierarchical folders. Excellent organization and isolation, but files cannot be shared across separate branches.
+                    </li>
+                    <li class="content-point-item">
+                        <strong>Acyclic Graph vs General Graph:</strong> Acyclic Graph (DAG) allows sharing but strictly forbids cycles. General Graph allows both sharing and cycles, offering maximum power with GC.
+                    </li>
+                </ul>
+                <div class="photo-placeholder-card">
+                    <div class="photo-card-top">
+                        <div class="photo-badge"><i class="fa-solid fa-camera"></i> PHOTO / DIAGRAM</div>
+                        <div class="photo-subtitle">[ Visual Placeholder Area ]</div>
+                    </div>
+                    <div class="photo-preview-container" id="previewContainer7">
+                        <img class="photo-preview-image" id="previewImg7" alt="Slide 7 Diagram Preview">
+                        <div class="photo-preview-info" id="previewInfo7">
+                            <span class="photo-rec-label">Recommended Diagram:</span>
+                            <p class="photo-rec-desc">Summary comparison matrix or architectural chart contrasting Single vs Two-Level vs Tree vs DAG vs General Graph.</p>
+                        </div>
+                    </div>
+                    <div class="photo-card-bottom">
+                        <strong><i class="fa-solid fa-lightbulb"></i> How to add in PowerPoint:</strong>
+                        <span>Select 'Insert' &gt; 'Pictures', or paste your image into this box.</span>
+                        <div class="photo-interactive-bar">
+                            <label class="photo-upload-btn">
+                                <i class="fa-solid fa-upload"></i> Preview Photo
+                                <input type="file" accept="image/*" style="display:none;" onchange="previewImage(event, 7)">
+                            </label>
+                            <button class="photo-reset-btn" id="resetBtn7" onclick="resetImage(7)">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Operating Systems &amp; File Systems | General Graph Directory</span>
+                <span>Slide 7 of 8</span>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: Real-World Applications & Summary -->
+        <section class="slide-frame" data-slide="8">
+            <div class="slide-header">
+                <h2 class="slide-title"><i class="fa-solid fa-laptop-code" style="color:#2563eb; font-size:1.4rem;"></i> 7. Real-World Applications &amp; Key Takeaways</h2>
+                <div class="slide-divider"></div>
+            </div>
+            <div class="slide-body-grid">
+                <ul class="content-points-list">
+                    <li class="content-point-item">
+                        <strong>Unix / Linux Implementations:</strong> Created via 'ln -s /target /link' (Symbolic links). Protected by the kernel's link counter limit (ELOOP: Too many levels of symbolic links).
+                    </li>
+                    <li class="content-point-item">
+                        <strong>Microsoft Windows Implementations:</strong> Implemented using NTFS Junction Points ('mklink /J'), Directory Symbolic Links ('mklink /D'), and Desktop Shortcuts ('.lnk').
+                    </li>
+                    <li class="content-point-item">
+                        <strong>Modern Graph &amp; Web Systems:</strong> Graph relationships power Git commit histories, Wikipedia cross-links, cloud storage object pointers, and Graph Databases (Neo4j).
+                    </li>
+                    <li class="content-point-item">
+                        <strong>Final Summary:</strong> General Graph directories provide unmatched flexibility and sharing, successfully safeguarded by link limits, DFS checks, and garbage collection.
+                    </li>
+                </ul>
+                <div class="photo-placeholder-card">
+                    <div class="photo-card-top">
+                        <div class="photo-badge"><i class="fa-solid fa-camera"></i> PHOTO / DIAGRAM</div>
+                        <div class="photo-subtitle">[ Visual Placeholder Area ]</div>
+                    </div>
+                    <div class="photo-preview-container" id="previewContainer8">
+                        <img class="photo-preview-image" id="previewImg8" alt="Slide 8 Diagram Preview">
+                        <div class="photo-preview-info" id="previewInfo8">
+                            <span class="photo-rec-label">Recommended Diagram:</span>
+                            <p class="photo-rec-desc">Terminal screenshot showing symbolic link loop command with error output, alongside a conceptual summary mindmap.</p>
+                        </div>
+                    </div>
+                    <div class="photo-card-bottom">
+                        <strong><i class="fa-solid fa-lightbulb"></i> How to add in PowerPoint:</strong>
+                        <span>Select 'Insert' &gt; 'Pictures', or paste your image into this box.</span>
+                        <div class="photo-interactive-bar">
+                            <label class="photo-upload-btn">
+                                <i class="fa-solid fa-upload"></i> Preview Photo
+                                <input type="file" accept="image/*" style="display:none;" onchange="previewImage(event, 8)">
+                            </label>
+                            <button class="photo-reset-btn" id="resetBtn8" onclick="resetImage(8)">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Operating Systems &amp; File Systems | General Graph Directory</span>
+                <span>Slide 8 of 8</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation Footer Bar -->
+    <footer class="pres-bottom-bar">
+        <div class="slide-pills" id="slidePillsContainer">
+            <!-- Pills rendered by JS -->
+        </div>
+
+        <div class="nav-arrows">
+            <button class="btn-nav" id="prevBtn" title="Previous Slide (Left Arrow)">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button class="btn-nav" id="nextBtn" title="Next Slide (Right Arrow or Space)">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        const totalSlides = 8;
+        let currentSlide = 1;
+
+        const slides = document.querySelectorAll('.slide-frame');
+        const currentSlideNumEl = document.getElementById('currentSlideNum');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const pillsContainer = document.getElementById('slidePillsContainer');
+        const printBtn = document.getElementById('printBtn');
+        const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+        // Render Slide Pills
+        for (let i = 1; i <= totalSlides; i++) {
+            const pill = document.createElement('button');
+            pill.className = `slide-pill ${i === 1 ? 'active' : ''}`;
+            pill.textContent = i === 1 ? 'Title' : `Slide ${i}`;
+            pill.addEventListener('click', () => goToSlide(i));
+            pillsContainer.appendChild(pill);
+        }
+
+        const pills = document.querySelectorAll('.slide-pill');
+
+        function goToSlide(n) {
+            if (n < 1 || n > totalSlides) return;
+            currentSlide = n;
+
+            slides.forEach((s, idx) => {
+                s.classList.toggle('active', idx + 1 === currentSlide);
+            });
+
+            pills.forEach((p, idx) => {
+                p.classList.toggle('active', idx + 1 === currentSlide);
+            });
+
+            currentSlideNumEl.textContent = currentSlide;
+            prevBtn.disabled = currentSlide === 1;
+            nextBtn.disabled = currentSlide === totalSlides;
+        }
+
+        prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+        nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+        // Keyboard Controls
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+                e.preventDefault();
+                goToSlide(currentSlide + 1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                e.preventDefault();
+                goToSlide(currentSlide - 1);
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                goToSlide(1);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                goToSlide(totalSlides);
+            }
+        });
+
+        // Print Mode
+        printBtn.addEventListener('click', () => {
+            window.print();
+        });
+
+        // Fullscreen Toggle
+        fullscreenBtn.addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else {
+                document.exitFullscreen().catch(() => {});
+            }
+        });
+
+        // Interactive Photo Preview Feature for Slides
+        window.previewImage = function(event, slideNum) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // Validate the uploaded file before showing a preview
+            if (!file.type || !file.type.startsWith("image/")) {
+                alert("Please select a valid image file (JPG, PNG, GIF or WEBP).");
+                event.target.value = "";
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                alert("This image is too large. Please choose a file smaller than 5 MB.");
+                event.target.value = "";
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById(`previewImg${slideNum}`);
+                const info = document.getElementById(`previewInfo${slideNum}`);
+                const resetBtn = document.getElementById(`resetBtn${slideNum}`);
+
+                img.src = e.target.result;
+                img.style.display = 'block';
+                info.style.display = 'none';
+                resetBtn.style.display = 'inline-block';
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.resetImage = function(slideNum) {
+            const img = document.getElementById(`previewImg${slideNum}`);
+            const info = document.getElementById(`previewInfo${slideNum}`);
+            const resetBtn = document.getElementById(`resetBtn${slideNum}`);
+
+            img.src = '';
+            img.style.display = 'none';
+            info.style.display = 'flex';
+            resetBtn.style.display = 'none';
+        };
+
+        // Initialize state
+        goToSlide(1);
+    </script>
+</body>
+</html>

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | The Royal Dine - Luxury Restaurant</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Self-Contained Stylesheet for About Us Page -->
+    <style>
+        :root {
+            --primary: #c89b3c;
+            --primary-dark: #a87f2a;
+            --primary-light: #f7eed8;
+            --secondary: #1f242d;
+            --secondary-dark: #14171d;
+            --text-dark: #2c3038;
+            --text-muted: #6b7280;
+            --text-light: #9ca3af;
+            --bg-light: #faf8f5;
+            --bg-white: #ffffff;
+            --border-color: #e5e7eb;
+            --danger: #ef4444;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.12);
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --transition: all 0.25s ease-in-out;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, .brand-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+        .text-center { text-align: center; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 24px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(200, 155, 60, 0.35);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-gold {
+            background: transparent;
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-outline-gold:hover {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .btn-outline-danger {
+            background: transparent;
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        .btn-outline-danger:hover {
+            background: var(--danger);
+            color: #ffffff;
+        }
+
+        .btn-sm { padding: 6px 14px; font-size: 0.82rem; }
+
+        /* Site Header */
+        .site-header {
+            background-color: #ffffff;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            position: relative;
+        }
+
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .logo-text { display: flex; flex-direction: column; }
+        .brand-title { font-size: 1.35rem; color: var(--secondary); }
+        .brand-subtitle {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .nav-menu ul {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-link { font-weight: 500; font-size: 0.92rem; color: var(--text-dark); padding: 6px 0; }
+        .nav-link:hover, .nav-link.active { color: var(--primary); font-weight: 600; }
+
+        .header-cta { display: flex; align-items: center; gap: 12px; }
+
+        .user-nav-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f4ede0;
+            padding: 5px 12px 5px 6px;
+            border-radius: 30px;
+            border: 1px solid rgba(200, 155, 60, 0.3);
+        }
+
+        .user-avatar-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-name-text {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--secondary);
+            max-width: 110px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .hamburger-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            font-size: 1.35rem;
+            color: var(--secondary);
+            cursor: pointer;
+            padding: 6px;
+        }
+
+        /* Banner */
+        .page-banner {
+            background: linear-gradient(135deg, rgba(20, 23, 29, 0.92), rgba(31, 36, 45, 0.94)),
+                        url('images/restaurant-hero.jpg') center/cover no-repeat;
+            padding: 60px 0;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        .page-banner h1 { font-size: 2.6rem; margin-bottom: 8px; }
+        .page-banner p { color: rgba(255, 255, 255, 0.85); font-size: 1.05rem; max-width: 650px; margin: 0 auto; }
+
+        /* Story Section */
+        .story-section {
+            padding: 70px 0 50px;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .story-img-wrap {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            background: #f3f4f6;
+        }
+
+        .story-img-wrap img {
+            width: 100%;
+            height: 440px;
+            object-fit: cover;
+        }
+
+        .exp-badge {
+            position: absolute;
+            bottom: 25px;
+            left: 25px;
+            background: rgba(20, 23, 29, 0.9);
+            color: #ffffff;
+            padding: 16px 22px;
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--primary);
+            backdrop-filter: blur(8px);
+        }
+
+        .exp-badge h3 { font-size: 2.2rem; color: var(--primary); line-height: 1; }
+        .exp-badge span { font-size: 0.82rem; color: #d1d5db; text-transform: uppercase; }
+
+        .story-content span.sub {
+            font-size: 0.85rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .story-content h2 {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin: 6px 0 16px;
+        }
+
+        .story-content p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Stats Row */
+        .milestones-bar {
+            background: #ffffff;
+            padding: 50px 0;
+            border-top: 1px solid #f0f0f0;
+            border-bottom: 1px solid #f0f0f0;
+            margin-bottom: 60px;
+        }
+
+        .milestones-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .m-item h3 { font-size: 2.4rem; color: var(--primary); margin-bottom: 4px; }
+        .m-item p { font-size: 0.88rem; color: var(--text-muted); font-weight: 500; }
+
+        /* Chef Showcase */
+        .chefs-section {
+            padding-bottom: 70px;
+        }
+
+        .chefs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 35px;
+        }
+
+        .chef-card {
+            background: #ffffff;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid #f0f0f0;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .chef-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .chef-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            background: #f3f4f6;
+        }
+
+        .chef-info {
+            padding: 22px;
+        }
+
+        .chef-info h4 {
+            font-size: 1.25rem;
+            color: var(--secondary);
+            margin-bottom: 4px;
+        }
+
+        .chef-info span {
+            color: var(--primary-dark);
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .chef-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--secondary-dark), var(--secondary));
+            color: #ffffff;
+            padding: 60px 0;
+            text-align: center;
+            border-radius: var(--radius-lg);
+            margin-bottom: 70px;
+        }
+
+        .cta-banner h2 { font-size: 2.2rem; margin-bottom: 12px; }
+        .cta-banner p { color: rgba(255, 255, 255, 0.8); max-width: 600px; margin: 0 auto 25px; }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--secondary-dark);
+            color: #d1d5db;
+            padding: 35px 0 20px;
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 850px) {
+            .story-grid { grid-template-columns: 1fr; }
+            .milestones-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+            .chefs-grid { grid-template-columns: 1fr; }
+            .hamburger-btn { display: block; }
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #ffffff;
+                box-shadow: var(--shadow-lg);
+                padding: 20px;
+                border-top: 1px solid var(--border-color);
+            }
+            .nav-menu.show { display: block; }
+            .nav-menu ul {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-utensils"></i></span>
+                <div class="logo-text">
+                    <span class="brand-title">The Royal Dine</span>
+                    <span class="brand-subtitle">Luxury Restaurant & Dining</span>
+                </div>
+            </a>
+
+            <!-- Dynamic Navigation Menu based on Auth -->
+            <nav class="nav-menu" id="navMenu">
+                <!-- Dynamically rendered -->
+            </nav>
+
+            <div class="header-cta" id="headerAuthContainer">
+                <!-- Dynamically rendered -->
+            </div>
+
+            <button class="hamburger-btn" id="mobileMenuBtn" aria-label="Toggle Navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <div class="page-banner">
+        <div class="container">
+            <span style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; color: #ecd599; font-weight: 600;">Traditional Heritage & Excellence</span>
+            <h1>Our Story & Culinary Philosophy</h1>
+            <p>Blending timeless Indian hospitality with contemporary culinary artistry to create unforgettable dining memories for you and your loved ones.</p>
+        </div>
+    </div>
+
+    <!-- Story Section -->
+    <section class="story-section">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-img-wrap">
+                    <img src="images/restaurant-ambiance.jpg" alt="Restaurant Ambiance" onerror="this.src='images/restaurant-hero.jpg'">
+                    <div class="exp-badge">
+                        <h3>15+</h3>
+                        <span>Years of Excellence</span>
+                    </div>
+                </div>
+
+                <div class="story-content">
+                    <span class="sub">About The Royal Dine</span>
+                    <h2>A Royal Feast for Every Sensation</h2>
+                    <p>Founded with a passion for traditional culinary heritage, The Royal Dine has grown into one of Gujarat's most celebrated pure dining destinations. We believe dining is an emotional journey where exquisite flavors, warm hospitality, and ambient luxury meet.</p>
+                    <p>Every single spice is hand-selected and ground in-house. Our gravies are slow-simmered according to authentic time-honored recipes, ensuring authentic richness without artificial colorings or preservatives.</p>
+                    <p>Whether you're visiting for an intimate candlelight dinner, an energetic family birthday, or a corporate executive lunch, our personalized service ensures an experience fit for royalty.</p>
+                    
+                    <div style="margin-top: 25px;">
+                        <a href="booking.html" class="btn btn-primary" id="storyBookBtn"><i class="fa-solid fa-calendar-check"></i> Reserve A Table</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Milestones Bar -->
+    <section class="milestones-bar">
+        <div class="container">
+            <div class="milestones-grid">
+                <div class="m-item">
+                    <h3>250K+</h3>
+                    <p>Delighted Guests Served</p>
+                </div>
+                <div class="m-item">
+                    <h3>15+</h3>
+                    <p>Years of Culinary Perfection</p>
+                </div>
+                <div class="m-item">
+                    <h3>4.9★</h3>
+                    <p>Google Customer Rating</p>
+                </div>
+                <div class="m-item">
+                    <h3>100%</h3>
+                    <p>Fresh & Pure Vegetarian</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Master Chefs -->
+    <section class="chefs-section">
+        <div class="container">
+            <div class="text-center">
+                <span style="font-size: 0.85rem; color: var(--primary); text-transform: uppercase; letter-spacing: 2px; font-weight: 600;">Culinary Masters</span>
+                <h2 style="font-size: 2.1rem; color: var(--secondary); margin-top: 5px;">Meet Our Executive Chefs</h2>
+                <p style="color: var(--text-muted); font-size: 0.95rem; max-width: 550px; margin: 0 auto;">Master artists crafting gastronomic wonders with passion and precision.</p>
+            </div>
+
+            <div class="chefs-grid">
+                <div class="chef-card">
+                    <img src="images/chef-sanjeev.jpg" alt="Chef Sanjeev Rathore">
+                    <div class="chef-info">
+                        <h4>Chef Sanjeev Rathore</h4>
+                        <span>Executive Head Chef</span>
+                        <p>20+ years specializing in authentic North Indian gravies and charcoal tandoor art.</p>
+                    </div>
+                </div>
+
+                <div class="chef-card">
+                    <img src="images/chef-ananya.jpg" alt="Chef Ananya Joshi">
+                    <div class="chef-info">
+                        <h4>Chef Ananya Joshi</h4>
+                        <span>Master Pastry & Dessert Chef</span>
+                        <p>Crafting traditional saffron rabdi, artisanal halwas, and royal Indian sweets.</p>
+                    </div>
+                </div>
+
+                <div class="chef-card">
+                    <img src="images/chef-vikram.jpg" alt="Chef Vikram Mehta">
+                    <div class="chef-info">
+                        <h4>Chef Vikram Mehta</h4>
+                        <span>Sous Chef & Tandoor Master</span>
+                        <p>Expert in handcrafted live clay ovens, flaky naans, and smoky cottage cheese tikkas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <div class="container">
+        <div class="cta-banner">
+            <h2>Experience The Royal Hospitality In Person</h2>
+            <p>Tables fill up quickly during dinner and weekend evenings. Pick your favorite table on our interactive seating layout now.</p>
+            <a href="booking.html" class="btn btn-primary" id="ctaBookBtn"><i class="fa-solid fa-chair"></i> Choose Your Table Online</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container text-center">
+            <p>© 2026 The Royal Dine Restaurant. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Auth check & Navigation script -->
+    <script>
+        const AUTH_USER_KEY = "royal_auth_user";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderNavigation();
+
+            const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+            const navMenu = document.getElementById("navMenu");
+            if (mobileMenuBtn && navMenu) {
+                mobileMenuBtn.addEventListener("click", () => {
+                    navMenu.classList.toggle("show");
+                });
+            }
+
+            const isLoggedIn = !!localStorage.getItem(AUTH_USER_KEY);
+            const targetUrl = isLoggedIn ? "booking.html" : "login.html?redirect=booking.html";
+            const storyBookBtn = document.getElementById("storyBookBtn");
+            const ctaBookBtn = document.getElementById("ctaBookBtn");
+            if (storyBookBtn) storyBookBtn.href = targetUrl;
+            if (ctaBookBtn) ctaBookBtn.href = targetUrl;
+        });
+
+        function renderNavigation() {
+            const rawUser = localStorage.getItem(AUTH_USER_KEY);
+            const isLoggedIn = !!rawUser;
+            const user = isLoggedIn ? JSON.parse(rawUser) : null;
+            
+            const navMenu = document.getElementById("navMenu");
+            const headerAuthContainer = document.getElementById("headerAuthContainer");
+
+            if (isLoggedIn) {
+                // After Login: Seating & Booking, My Bookings, Contact, My Profile
+                navMenu.innerHTML = `
+                    <ul>
+                        <li><a href="booking.html" class="nav-link">Seating & Booking</a></li>
+                        <li><a href="my-bookings.html" class="nav-link">My Bookings</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact</a></li>
+                        <li><a href="profile.html" class="nav-link">My Profile</a></li>
+                    </ul>
+                `;
+
+                const initials = user.name ? user.name.split(" ").map(n => n[0]).join("").toUpperCase().substring(0, 2) : "U";
+                headerAuthContainer.innerHTML = `
+                    <a href="profile.html" class="user-nav-profile" title="View Profile">
+                        <div class="user-avatar-circle">${initials}</div>
+                        <span class="user-name-text">${user.name}</span>
+                    </a>
+                    <button type="button" class="btn btn-outline-danger btn-sm" id="logoutBtn" title="Logout">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </button>
+                `;
+
+                document.getElementById("logoutBtn").addEventListener("click", () => {
+                    localStorage.removeItem(AUTH_USER_KEY);
+                    window.location.reload();
+                });
+            } else {
+                // Before Login: Home, About Us (Active), Menu, Contact
+                navMenu.innerHTML = `
+                    <ul>
+                        <li><a href="index.html" class="nav-link">Home</a></li>
+                        <li><a href="about.html" class="nav-link active">About Us</a></li>
+                        <li><a href="menu.html" class="nav-link">Menu</a></li>
+                        <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    </ul>
+                `;
+
+                headerAuthContainer.innerHTML = `
+                    <a href="login.html" class="btn btn-outline-gold"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login</a>
+                    <a href="register.html" class="btn btn-primary"><i class="fa-solid fa-user-plus"></i> Register</a>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

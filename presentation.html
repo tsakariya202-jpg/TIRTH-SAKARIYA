@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Dining Table Booking System - Normal Presentation</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Calibri&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Calibri, 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #2b303c;
+            color: #333333;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        /* Top Bar */
+        .pres-nav-bar {
+            background: #1b365d;
+            color: #ffffff;
+            padding: 10px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        .pres-brand {
+            font-size: 1.05rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .slide-counter {
+            font-size: 0.95rem;
+            background: rgba(255,255,255,0.15);
+            padding: 3px 12px;
+            border-radius: 4px;
+        }
+
+        .pres-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .p-btn {
+            background: #ffffff;
+            color: #1b365d;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .p-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .key-hint {
+            color: #cbd5e1;
+            font-size: 0.8rem;
+            margin-right: 10px;
+        }
+
+        /* Viewport */
+        .pres-viewport {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        /* Standard 16:9 Slide Frame - Pure White Normal PPT Style */
+        .slide-frame {
+            width: 100%;
+            max-width: 1100px;
+            aspect-ratio: 16 / 9;
+            background: #ffffff;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 48px 56px 28px 56px;
+            position: relative;
+        }
+
+        .slide-frame.active {
+            display: flex;
+        }
+
+        /* Top Title & Divider */
+        .slide-header {
+            margin-bottom: 24px;
+        }
+
+        .slide-title {
+            font-size: 2rem;
+            color: #1b365d;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .slide-divider {
+            height: 3px;
+            background-color: #2b6cb0;
+            width: 100%;
+        }
+
+        /* Slide Content Area */
+        .slide-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Standard Bullet Points */
+        .bullet-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .bullet-item {
+            font-size: 1.15rem;
+            line-height: 1.5;
+            color: #333333;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .bullet-item .dot {
+            color: #2b6cb0;
+            font-size: 1.3rem;
+            line-height: 1.2;
+        }
+
+        .bullet-item strong {
+            color: #1b365d;
+        }
+
+        /* Tech Boxes (Slide 4) */
+        .tech-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .tech-row {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #2b6cb0;
+            padding: 12px 18px;
+            border-radius: 4px;
+        }
+
+        .tech-row h4 {
+            color: #1b365d;
+            font-size: 1.1rem;
+            margin-bottom: 3px;
+        }
+
+        .tech-row p {
+            color: #4b5563;
+            font-size: 0.95rem;
+        }
+
+        /* Slide 1 - Cover specific */
+        .cover-wrapper {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .cover-top-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: #1b365d;
+        }
+
+        .cover-title {
+            font-size: 2.8rem;
+            color: #1b365d;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .cover-subtitle {
+            font-size: 1.4rem;
+            color: #2b6cb0;
+            margin-bottom: 25px;
+        }
+
+        .cover-sep {
+            width: 150px;
+            height: 2px;
+            background: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        .cover-meta {
+            font-size: 1.1rem;
+            color: #475569;
+            line-height: 1.8;
+        }
+
+        .cover-meta strong {
+            color: #1b365d;
+        }
+
+        /* Conclusion Box */
+        .conclusion-box {
+            background: #edf2f7;
+            border-left: 5px solid #2b6cb0;
+            padding: 18px 22px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+
+        .conclusion-box h4 {
+            color: #1b365d;
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+
+        .conclusion-box p {
+            font-size: 1.05rem;
+            color: #333333;
+            line-height: 1.5;
+        }
+
+        .thank-you-tag {
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #2b6cb0;
+            margin-top: 14px;
+        }
+
+        /* Footer */
+        .slide-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #888888;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 10px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                height: auto;
+                overflow: visible;
+            }
+            .pres-nav-bar { display: none; }
+            .pres-viewport { padding: 0; display: block; }
+            .slide-frame {
+                display: flex !important;
+                page-break-after: always;
+                box-shadow: none;
+                margin-bottom: 20px;
+                border: 1px solid #ccc;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="pres-nav-bar">
+        <div class="pres-brand">
+            <i class="fa-solid fa-hotel"></i>
+            <span>Hotel Dining Table Booking System — Normal PPT</span>
+        </div>
+        
+        <div class="slide-counter">
+            Slide <span id="currentSlideNum">1</span> of 5
+        </div>
+
+        <div class="pres-controls">
+            <span class="key-hint">Press <strong>←</strong> / <strong>→</strong> to navigate</span>
+            <button class="p-btn" id="prevBtn"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+            <button class="p-btn" id="nextBtn">Next <i class="fa-solid fa-arrow-right"></i></button>
+            <button class="p-btn" id="printBtn"><i class="fa-solid fa-print"></i> Print</button>
+        </div>
+    </header>
+
+    <main class="pres-viewport">
+
+        <!-- SLIDE 1: Title Slide -->
+        <div class="slide-frame active" data-slide="1">
+            <div class="cover-top-bar"></div>
+            <div class="cover-wrapper">
+                <h1 class="cover-title">Hotel Dining Table Booking System</h1>
+                <h2 class="cover-subtitle">A Simple & Responsive Web-Based Table Reservation Website</h2>
+                <div class="cover-sep"></div>
+                <div class="cover-meta">
+                    <p><strong>Built With:</strong> HTML, CSS & JavaScript (Vanilla)</p>
+                    <p><strong>Project Type:</strong> Front-End Web Application</p>
+                    <p><strong>Topic:</strong> Hotel & Restaurant Management System</p>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Hotel Dining Table Booking System</span>
+                <span>Slide 1 of 5</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: Introduction -->
+        <div class="slide-frame" data-slide="2">
+            <div class="slide-header">
+                <h2 class="slide-title">1. Introduction & Purpose</h2>
+                <div class="slide-divider"></div>
+            </div>
+            <div class="slide-body">
+                <ul class="bullet-list">
+                    <li class="bullet-item">
+                        <span class="dot">•</span>
+                        <div><strong>Project Overview:</strong> This website is an online hotel dining table booking platform designed to make the table reservation process simple and convenient for customers and staff.</div>
+                    </li>
+                    <li class="bullet-item">
+                        <span class="dot">•</span>
+                        <div><strong>Problem Statement:</strong> Traditional table booking relies on phone calls or walk-ins, causing long waiting queues, manual booking errors, and double-booked tables.</div>
+                    </li>
+                    <li class="bullet-item">
+                        <span class="dot">•</span>
+                        <div><strong>Digital Solution:</strong> Customers can open the website on any mobile phone or computer, view real-time available tables, and complete a confirmed booking in under 1 minute.</div>
+                    </li>
+                    <li class="bullet-item">
+                        <span class="dot">•</span>
+                        <div><strong>Core Purpose:</strong> To provide a normal, clean, and transparent hotel dining experience with zero waiting time and instant digital confirmation passes.</div>
+                    </li>
+                </ul>
+            </div>
+            <div class="slide-footer">
+                <span>Hotel Dining Table Booking System</span>
+                <span>Slide 2 of 5</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Key Features -->
+        <div class="slide-frame" data-slide="3">
+            <div class="slide-header">
+                <h2 class="slide-title">2. Key Features of the Website</h2>
+                <div class="slide-divider"></div>
+            </div>
+            <div class="slide-body">
+                <ul class="bullet-list">
+                    <li class="bullet-item">
+                        <span class="dot">•</span>
+                        <div><strong>Interactive Table Layout (Floor Plan):</strong> Live visual seating map showing Green (Available), Gold (Selected), and Grey (Booked) tables.</div>
+                    </li>
+                    <li class="bullet-item">
+                        <span class="dot">•</span>
+                        <div><strong>Multiple Dining Zones:</strong> Filter tables easily by Indoor AC Hall, Window View, Rooftop Garden, and VIP Private Cabana.</div>
+                    </li>
+                    <li class="bullet-item">
+                        <span class="dot">•</span>
+                        <div><strong>Online Reservation Form:</strong> Fields for name, phone, guest count (1-10+), date picker (past dates blocked), meal time slots, and occasions.</div>
+                    </li>
+                    <li class="bullet-item">
+                        <span class="dot">•</span>
+                        <div><strong>Digital Booking Pass:</strong> Generates a unique Booking ID (#RD-XXXX) with a printable receipt and check-in QR layout.</div>
+                    </li>
+                    <li class="bullet-item">
+                        <span class="dot">•</span>
+                        <div><strong>"My Bookings" Manager:</strong> Users can check their active reservations anytime and can cancel bookings to immediately release tables.</div>
+                    </li>
+                </ul>
+            </div>
+            <div class="slide-footer">
+                <span>Hotel Dining Table Booking System</span>
+                <span>Slide 3 of 5</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: Technologies Used -->
+        <div class="slide-frame" data-slide="4">
+            <div class="slide-header">
+                <h2 class="slide-title">3. Technologies & Tools Used</h2>
+                <div class="slide-divider"></div>
+            </div>
+            <div class="slide-body">
+                <div class="tech-grid">
+                    <div class="tech-row">
+                        <h4>HTML5 (HyperText Markup Language)</h4>
+                        <p>Constructs the entire website structure including the header, interactive floor plan, booking form, menu cards, and confirmation modal dialogs.</p>
+                    </div>
+                    <div class="tech-row">
+                        <h4>CSS3 (Cascading Style Sheets)</h4>
+                        <p>Provides normal and clean hotel styling, colors, table illustrations with chairs, and ensures 100% responsiveness on Mobile, Tablet, and Desktop.</p>
+                    </div>
+                    <div class="tech-row">
+                        <h4>JavaScript (Vanilla ES6)</h4>
+                        <p>Powers interactive table click selection, real-time input validation (name, 10-digit phone, date), dynamic summary calculations, and audio chime notification.</p>
+                    </div>
+                    <div class="tech-row">
+                        <h4>Browser LocalStorage</h4>
+                        <p>Saves all user reservations directly in the browser, keeping tables booked even after page reload without needing an external database server.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Hotel Dining Table Booking System</span>
+                <span>Slide 4 of 5</span>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Advantages & Conclusion -->
+        <div class="slide-frame" data-slide="5">
+            <div class="slide-header">
+                <h2 class="slide-title">4. Advantages & Conclusion</h2>
+                <div class="slide-divider"></div>
+            </div>
+            <div class="slide-body">
+                <ul class="bullet-list" style="gap: 12px;">
+                    <li class="bullet-item">
+                        <span class="dot"><i class="fa-solid fa-check text-success"></i></span>
+                        <div><strong>Fast & Easy:</strong> Customers can book their dining table in less than 60 seconds from any phone or computer.</div>
+                    </li>
+                    <li class="bullet-item">
+                        <span class="dot"><i class="fa-solid fa-check text-success"></i></span>
+                        <div><strong>Zero Double-Booking:</strong> Reserved tables are automatically locked and cannot be selected by others.</div>
+                    </li>
+                    <li class="bullet-item">
+                        <span class="dot"><i class="fa-solid fa-check text-success"></i></span>
+                        <div><strong>No Server or Database Setup Required:</strong> Runs directly in any web browser with instant loading speed.</div>
+                    </li>
+                </ul>
+
+                <div class="conclusion-box">
+                    <h4>Conclusion</h4>
+                    <p>The Hotel Dining Table Booking System provides a clean, normal, and effective digital solution for restaurant table reservations. It ensures high customer satisfaction and makes hotel dining operations smooth and error-free.</p>
+                </div>
+
+                <div class="thank-you-tag">
+                    Thank You! Questions & Discussion Welcome.
+                </div>
+            </div>
+            <div class="slide-footer">
+                <span>Hotel Dining Table Booking System</span>
+                <span>Slide 5 of 5</span>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 5;
+
+        const slides = document.querySelectorAll(".slide-frame");
+        const currentSlideNumEl = document.getElementById("currentSlideNum");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const printBtn = document.getElementById("printBtn");
+
+        function showSlide(num) {
+            if (num < 1) num = 1;
+            if (num > totalSlides) num = totalSlides;
+            currentSlide = num;
+
+            slides.forEach((s, idx) => {
+                s.classList.toggle("active", idx + 1 === currentSlide);
+            });
+
+            currentSlideNumEl.textContent = currentSlide;
+            prevBtn.disabled = (currentSlide === 1);
+            nextBtn.disabled = (currentSlide === totalSlides);
+        }
+
+        prevBtn.addEventListener("click", () => showSlide(currentSlide - 1));
+        nextBtn.addEventListener("click", () => showSlide(currentSlide + 1));
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowLeft" || e.key === "PageUp") showSlide(currentSlide - 1);
+            if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") showSlide(currentSlide + 1);
+        });
+
+        printBtn.addEventListener("click", () => window.print());
+
+        showSlide(1);
+    </script>
+</body>
+</html>

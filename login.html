@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | The Royal Dine - Luxury Restaurant</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Self-Contained Stylesheet for Login Page -->
+    <style>
+        :root {
+            --primary: #c89b3c;
+            --primary-dark: #a87f2a;
+            --primary-light: #f7eed8;
+            --secondary: #1f242d;
+            --secondary-dark: #14171d;
+            --text-dark: #2c3038;
+            --text-muted: #6b7280;
+            --text-light: #9ca3af;
+            --bg-light: #faf8f5;
+            --bg-white: #ffffff;
+            --border-color: #e5e7eb;
+            --success: #10b981;
+            --danger: #ef4444;
+            --shadow-sm: 0 2px 5px rgba(0,0,0,0.06);
+            --shadow-md: 0 10px 25px rgba(0,0,0,0.1);
+            --shadow-xl: 0 20px 40px rgba(0,0,0,0.15);
+            --radius-md: 10px;
+            --radius-lg: 18px;
+            --transition: all 0.25s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #14171d 0%, #1f242d 50%, #2a313d 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(200, 155, 60, 0.12) 1px, transparent 1px);
+            background-size: 32px 32px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Top Simple Nav */
+        .auth-nav {
+            position: relative;
+            z-index: 10;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(20, 23, 29, 0.7);
+            backdrop-filter: blur(10px);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #ffffff;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 12px rgba(200, 155, 60, 0.35);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+        }
+
+        .brand-subtitle {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary);
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Main Auth Wrapper */
+        .auth-wrapper {
+            position: relative;
+            z-index: 5;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 15px;
+        }
+
+        .auth-card {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-xl);
+            width: 100%;
+            max-width: 950px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            border: 1px solid rgba(200, 155, 60, 0.25);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Left Side: Brand Imagery & Features */
+        .auth-sidebar {
+            background: linear-gradient(135deg, rgba(20, 23, 29, 0.92), rgba(31, 36, 45, 0.94)),
+                        url('images/restaurant-ambiance.jpg') center/cover no-repeat;
+            padding: 45px 35px;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-sidebar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), #e6ca7b);
+        }
+
+        .sidebar-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: rgba(200, 155, 60, 0.2);
+            border: 1px solid rgba(200, 155, 60, 0.4);
+            border-radius: 30px;
+            color: #ecd599;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            width: fit-content;
+        }
+
+        .sidebar-middle h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin: 20px 0 12px;
+            line-height: 1.25;
+            color: #ffffff;
+        }
+
+        .sidebar-middle p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .feature-list li i {
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .sidebar-footer {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 18px;
+        }
+
+        /* Right Side: Form */
+        .auth-form-container {
+            padding: 45px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-header {
+            margin-bottom: 28px;
+        }
+
+        .form-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.85rem;
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .form-header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Form Fields */
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 7px;
+        }
+
+        .input-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            pointer-events: none;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px 12px 42px;
+            font-size: 0.92rem;
+            color: var(--text-dark);
+            background: #fdfdfd;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(200, 155, 60, 0.15);
+        }
+
+        .form-control:focus + .input-icon,
+        .input-wrap:focus-within .input-icon {
+            color: var(--primary);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.9rem;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .toggle-password:hover {
+            color: var(--secondary);
+        }
+
+        .error-message {
+            color: var(--danger);
+            font-size: 0.78rem;
+            margin-top: 5px;
+            display: none;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .form-group.has-error .form-control {
+            border-color: var(--danger);
+        }
+
+        .form-group.has-error .error-message {
+            display: flex;
+        }
+
+        /* Row options: Remember & Forgot */
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            font-size: 0.86rem;
+        }
+
+        .remember-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: var(--text-muted);
+            user-select: none;
+        }
+
+        .remember-wrap input[type="checkbox"] {
+            accent-color: var(--primary);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .forgot-link {
+            color: var(--primary-dark);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .forgot-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #ffffff;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(200, 155, 60, 0.35);
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(200, 155, 60, 0.45);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        /* Form Footer */
+        .auth-switch {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .auth-switch a {
+            color: var(--primary-dark);
+            font-weight: 600;
+            text-decoration: none;
+            margin-left: 5px;
+        }
+
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+
+        /* Toast Alert */
+        .toast-notification {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: var(--shadow-xl);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            transform: translateX(120%);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-left: 4px solid var(--primary);
+            max-width: 380px;
+        }
+
+        .toast-notification.show {
+            transform: translateX(0);
+        }
+
+        .toast-notification.success {
+            border-left-color: var(--success);
+        }
+
+        .toast-notification.error {
+            border-left-color: var(--danger);
+        }
+
+        .toast-notification i {
+            font-size: 1.3rem;
+        }
+
+        .toast-notification.success i {
+            color: var(--success);
+        }
+
+        .toast-notification.error i {
+            color: var(--danger);
+        }
+
+        .toast-msg-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--secondary);
+        }
+
+        .toast-msg-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .auth-card {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+            .auth-sidebar {
+                display: none;
+            }
+            .auth-form-container {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Header Navigation -->
+    <nav class="auth-nav">
+        <div class="container nav-inner">
+            <a href="index.html" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-utensils"></i></span>
+                <div class="logo-text">
+                    <span class="brand-title">The Royal Dine</span>
+                    <span class="brand-subtitle">Luxury Restaurant & Dining</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Login Area -->
+    <main class="auth-wrapper">
+        <div class="auth-card">
+            
+            <!-- Left Side: Hospitality Showcase -->
+            <div class="auth-sidebar">
+                <div>
+                    <span class="sidebar-badge"><i class="fa-solid fa-crown"></i> Exclusive Guest Portal</span>
+                    <div class="sidebar-middle">
+                        <h2>Welcome to The Royal Experience</h2>
+                        <p>Login to manage your dining table reservations, review your digital passes, and access priority seating.</p>
+                        <ul class="feature-list">
+                            <li><i class="fa-solid fa-circle-check"></i> Instant 60-second table confirmation</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Manage & cancel bookings anytime</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Download check-in digital QR passes</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Personalized dietary preferences</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="sidebar-footer">
+                    <span>The Royal Dine © 2026. Ahmedabad, Gujarat.</span>
+                </div>
+            </div>
+
+            <!-- Right Side: Login Form -->
+            <div class="auth-form-container">
+                <div class="form-header">
+                    <h3>Login to Account</h3>
+                    <p>Enter your credentials to access your reservation portal.</p>
+                </div>
+
+                <form id="loginForm" novalidate>
+                    <!-- Email / Phone Field -->
+                    <div class="form-group" id="emailGroup">
+                        <label for="loginEmail">Email Address or Phone Number</label>
+                        <div class="input-wrap">
+                            <i class="fa-regular fa-envelope input-icon"></i>
+                            <input type="text" id="loginEmail" class="form-control" placeholder="Enter your email or 10-digit phone" required>
+                        </div>
+                        <div class="error-message"><i class="fa-solid fa-circle-exclamation"></i> Please enter your registered email or phone</div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-group" id="passwordGroup">
+                        <label for="loginPassword">Password</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-lock input-icon"></i>
+                            <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                            <button type="button" class="toggle-password" id="togglePasswordBtn" aria-label="Toggle password visibility">
+                                <i class="fa-regular fa-eye" id="eyeIcon"></i>
+                            </button>
+                        </div>
+                        <div class="error-message"><i class="fa-solid fa-circle-exclamation"></i> Please enter your password</div>
+                    </div>
+
+                    <!-- Options: Remember & Forgot -->
+                    <div class="form-options">
+                        <label class="remember-wrap">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Remember my login</span>
+                        </label>
+                        <a href="forgot-password.html" class="forgot-link">Forgot Password?</a>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i> Login to Account
+                    </button>
+
+                    <!-- Switch to Register -->
+                    <div class="auth-switch">
+                        Don't have an account? <a href="register.html">Create an Account</a>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div class="toast-notification" id="toast">
+        <i class="fa-solid fa-circle-check" id="toastIcon"></i>
+        <div>
+            <div class="toast-msg-title" id="toastTitle">Success</div>
+            <div class="toast-msg-sub" id="toastSub">Logged in successfully</div>
+        </div>
+    </div>
+
+    <!-- Shared Form Validation -->
+    <script src="validation.js"></script>
+
+    <!-- Client-Side Authentication JavaScript -->
+    <script>
+        const USERS_DB_KEY = "royal_users_db";
+        const AUTH_USER_KEY = "royal_auth_user";
+
+        // If already logged in, redirect directly to booking dashboard
+        if (localStorage.getItem(AUTH_USER_KEY)) {
+            window.location.href = "booking.html";
+        }
+
+        // Initialize default user if storage is completely empty
+        function initializeDatabase() {
+            let users = localStorage.getItem(USERS_DB_KEY);
+            if (!users) {
+                const defaultUsers = [
+                    {
+                        name: "Rajesh Sharma",
+                        email: "guest@royaldine.com",
+                        phone: "9876543210",
+                        password: "password123"
+                    }
+                ];
+                localStorage.setItem(USERS_DB_KEY, JSON.stringify(defaultUsers));
+            }
+        }
+
+        initializeDatabase();
+
+        // DOM elements
+        const loginForm = document.getElementById("loginForm");
+        const loginEmail = document.getElementById("loginEmail");
+        const loginPassword = document.getElementById("loginPassword");
+        const togglePasswordBtn = document.getElementById("togglePasswordBtn");
+        const eyeIcon = document.getElementById("eyeIcon");
+        const emailGroup = document.getElementById("emailGroup");
+        const passwordGroup = document.getElementById("passwordGroup");
+        const toast = document.getElementById("toast");
+        const toastTitle = document.getElementById("toastTitle");
+        const toastSub = document.getElementById("toastSub");
+        const toastIcon = document.getElementById("toastIcon");
+
+        // Toggle password show/hide
+        togglePasswordBtn.addEventListener("click", () => {
+            const isPassword = loginPassword.type === "password";
+            loginPassword.type = isPassword ? "text" : "password";
+            eyeIcon.className = isPassword ? "fa-regular fa-eye-slash" : "fa-regular fa-eye";
+        });
+
+        // Toast Helper
+        function showToast(title, message, type = "success") {
+            toastTitle.textContent = title;
+            toastSub.textContent = message;
+            toast.className = `toast-notification show ${type}`;
+            toastIcon.className = type === "success" ? "fa-solid fa-circle-check" : "fa-solid fa-circle-exclamation";
+            
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 3500);
+        }
+
+        // Form Submit Handler
+        RDValidation.setup(loginForm, {
+            loginEmail: {
+                label: "Email or mobile number",
+                required: true,
+                validator: (value) => {
+                    if (RDValidation.isEmail(value) || RDValidation.isPhone(value)) return true;
+                    return "Enter a valid email address or 10-digit mobile number starting with 6-9.";
+                }
+            },
+            loginPassword: { label: "Password", required: true }
+        });
+
+        loginForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const identifier = loginEmail.value.trim().toLowerCase();
+            const password = loginPassword.value.trim();
+
+            if (!RDValidation.validate(loginForm)) return;
+
+            // Check database
+            const users = JSON.parse(localStorage.getItem(USERS_DB_KEY) || "[]");
+            const foundUser = users.find(u => 
+                (u.email.toLowerCase() === identifier || u.phone === identifier) && 
+                u.password === password
+            );
+
+            if (foundUser) {
+                // Success: store session
+                const sessionUser = {
+                    name: foundUser.name,
+                    email: foundUser.email,
+                    phone: foundUser.phone
+                };
+                localStorage.setItem(AUTH_USER_KEY, JSON.stringify(sessionUser));
+
+                showToast("Welcome Back!", `Logged in as ${foundUser.name}. Redirecting...`, "success");
+
+                const submitBtn = document.getElementById("submitBtn");
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Authenticating...';
+
+                setTimeout(() => {
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const returnTo = urlParams.get("redirect") || "booking.html";
+                    window.location.href = returnTo;
+                }, 1000);
+
+            } else {
+                const userExists = users.some(u => u.email.toLowerCase() === identifier || u.phone === identifier);
+                if (userExists) {
+                    RDValidation.showError(loginForm, "loginPassword", "Incorrect password. Please try again or reset your password.");
+                    showToast("Incorrect Password", "The password you entered is incorrect. Try again or reset.", "error");
+                } else {
+                    RDValidation.showError(loginForm, "loginEmail", "No registered account matches this email or phone.");
+                    showToast("Account Not Found", "No registered account matches this email or phone.", "error");
+                }
+            }
+        });
+    </script>
+</body>
+</html>
